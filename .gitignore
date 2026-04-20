@@ -1,0 +1,19 @@
+# Workspace/editor noise
+/.cursor/
+/.idea/
+/.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Local app data
+*.bin
+
+# Rust project outputs and local caches
+/vinca/target/
+/vinca/.fastembed_cache/
+/vinca/vinca.bin
+
+# Rust analyzer / flycheck scratch output
+*.rs.bk

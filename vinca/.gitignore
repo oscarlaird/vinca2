@@ -1,0 +1,19 @@
+# Rust build output
+/target/
+
+# Local model/download caches created by fastembed
+/.fastembed_cache/
+
+# Local app persistence
+/vinca.bin
+
+# Rust analyzer / flycheck scratch output if it ends up outside target
+/*.rs.bk
+
+# Editor and OS noise
+/.idea/
+/.vscode/
+*.swp
+*.swo
+*~
+.DS_Store

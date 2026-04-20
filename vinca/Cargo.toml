@@ -1,0 +1,16 @@
+[package]
+name = "vinca"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = { version = "1.0.102", default-features = false }
+bincode = "2"
+eframe = "0.34.1"
+egui = "0.34.1"
+egui_extras = { version = "0.34.1", features = ["svg"] }
+fastembed = "5.13.2"
+rand = "0.10.1"
+typst = "0.14.2"
+typst-kit = { version = "0.14.2", features = ["embed-fonts"] }
+typst-svg = "0.14.2"
