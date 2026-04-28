@@ -1,0 +1,90 @@
+22 most recent cards
+
+1.
+Q: Why does it make sense that both iced and dioxus are renderer agnostic?
+A: Their goal is translating declarative to imperative ui
+
+2.
+Q: What is the core responsibility of React/Dioxus/Iced? (in terms of imperative/declarative)
+A: translate imperative ui to declarative ui
+
+3.
+Q: How is web accessibility regulation like requiring coal plant scrubbers?
+A: It mandates the means, not the end (this is bad)
+
+4.
+Q: Are there any popular imperative mode retained UI frameworks?
+A: No (historically: qt widgets, java swing)
+
+5.
+Q: Why is it easier to have components in React than in ELM?
+A: they can own their own state
+
+6.
+Q: Why do I dislike web accessibility concerns?
+A: Because it radically complicates design (forces html)
+
+7.
+Q: Is Iced renderer agnostic?
+A: yes
+
+8.
+Q: What does immediate mode rendering code look like?
+A: a sequence of draw commands
+
+9.
+Q: Is the html canvas retained mode or immediate mode?
+A: immediate mode
+
+10.
+Q: Is ELM considered imperative or declarative?
+A: declarative
+
+11.
+Q: What is the responsibility of the React runtime? (use terms imperative and declarative)
+A: translate declarative functional code to imperative diffs
+
+12.
+Q: In React, how many components can own state?
+A: Exactly one
+
+13.
+Q: Why do I prefer Dioxus' architecture to that of Iced?
+A: I prefer React's "components own state" to ELM
+
+14.
+Q: Why does data-flow seem worse in ELM than in react? (I don't deeply understand this)
+A: all ELM state is in a huge top-level god variable
+
+15.
+Q: What is the rust corollary to ELM?
+A: Iced
+
+16.
+Q: How is data-flow similar in both ELM and React?
+A: both flow unidirectionally down the tree
+
+17.
+Q: Why do I think accessibility is unimportant (in the long term)?
+A: AI accessibility tools will come to beat what sites provide
+
+18.
+Q: Why do I tolerate Dioxus even if I dislike html/css
+A: Dioxus is renderer agnostic (it even has dioxus-tui)
+
+19.
+Q: What is the rust corollary to React?
+A: dioxus
+
+20.
+Q: Describe what an imperative retained mode UI framework would be like
+A: programmer specifies how the UI tree should change
+
+21.
+Q: Does React use retained mode or immediate mode?
+A: retained mode (diff = retained)
+
+22.
+Q: Is React considered imperative or declarative?
+A: declarative
+

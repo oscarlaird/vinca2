@@ -101,6 +101,7 @@ struct Workspace {
     a_typst_preview: TypstPreview,
     show_answer: bool,
     is_editing: bool,
+    opened_at: u64,
 }
 
 enum UiAction {
@@ -111,6 +112,7 @@ enum UiAction {
     ToggleAnswer,
     CreateCard,
     SaveCard,
+    DeleteCard,
     MarkReviewed(Rating),
     GoHome,
     StartReview,
@@ -149,6 +151,7 @@ impl Workspace {
             a_typst_preview: TypstPreview::Empty,
             show_answer: false,
             is_editing: true,
+            opened_at: 0,
         }
     }
 }
@@ -256,6 +259,7 @@ impl FlashcardApp {
             a_typst_preview: TypstPreview::Empty,
             show_answer: false,
             is_editing: false,
+            opened_at: now_unix_seconds(),
         };
         self.refresh_workspace_previews();
     }
@@ -297,10 +301,30 @@ impl FlashcardApp {
         self.workspace.show_answer = false;
     }
 
+    fn delete_current_card(&mut self) {
+        let Some(card_id) = self.workspace.current_card_id else { return };
+
+        // Remove all bidirectional associations
+        let neighbors: Vec<u64> = self.persisted.card_associations
+            .get(&card_id).cloned().unwrap_or_default().into_iter().collect();
+        for neighbor in neighbors {
+            remove_association(&mut self.persisted.card_associations, card_id, neighbor);
+        }
+        // The card's own entry may still remain if it had no neighbors; clean it up
+        self.persisted.card_associations.remove(&card_id);
+
+        self.persisted.cards.retain(|c| c.id != card_id);
+        // Leave the vector slot in place to avoid re-indexing all other cards' vector_ids
+
+        self.workspace = Workspace::new_card();
+        self.show_home = true;
+    }
+
     fn mark_reviewed(&mut self, rating: Rating) {
         if let Some(card_id) = self.workspace.current_card_id {
+            let seconds_taken = now_unix_seconds().saturating_sub(self.workspace.opened_at);
             let card = self.card_by_id_mut(card_id);
-            card.reviews.push(Review { time_reviewed: UtcTimestamp::now(), seconds_taken: 0, rating });
+            card.reviews.push(Review { time_reviewed: UtcTimestamp::now(), seconds_taken, rating });
             card.touched_time = now_unix_seconds();
         }
     }
@@ -403,7 +427,7 @@ impl FlashcardApp {
         cards
             .into_iter()
             .filter(|card| card.touched_time > 0)
-            .take(12)
+            .take(20)
             .map(|card| card.id)
             .collect()
     }

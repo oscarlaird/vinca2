@@ -229,6 +229,16 @@ impl eframe::App for FlashcardApp {
                     {
                         action = Some(UiAction::CreateCard);
                     }
+                    if self.workspace.current_card_id.is_some()
+                        && ui.add(
+                            Button::new(RichText::new("Delete  [ctrl+del]").color(ERROR))
+                                .fill(FIELD).stroke(Stroke::new(1.0, LINE)).corner_radius(CornerRadius::same(0))
+                        ).clicked()
+                        || ui.input(|i| self.workspace.current_card_id.is_some()
+                            && i.modifiers.ctrl && i.key_pressed(egui::Key::Delete))
+                    {
+                        action = Some(UiAction::DeleteCard);
+                    }
                     if ui.add(flat_button("Home  [esc]")).clicked()
                         || ui.input(|i| i.key_pressed(egui::Key::Escape))
                     { action = Some(UiAction::GoHome); }
@@ -293,6 +303,7 @@ impl eframe::App for FlashcardApp {
                 UiAction::ToggleAnswer => { self.workspace.show_answer = !self.workspace.show_answer; }
                 UiAction::CreateCard => { self.save_current_card(); self.workspace = Workspace::new_card(); }
                 UiAction::SaveCard => { self.save_current_card(); }
+                UiAction::DeleteCard => { self.delete_current_card(); }
                 UiAction::MarkReviewed(rating) => {
                     let just_reviewed = self.workspace.current_card_id;
                     self.mark_reviewed(rating);
